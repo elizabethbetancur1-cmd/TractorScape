@@ -39,6 +39,7 @@ public class ControladorBienvenida {
     }
 
     public void detenerMusica() {
+
         ControladorSonido.detener(sonidoInicio);
     }
 }
