@@ -24,56 +24,56 @@ import java.awt.geom.Ellipse2D;
         private int altoPersonaje = 78;
 
         // Posición inicial del tractor
-        private int x_inicial = 50;
-        private int y_inicial = 270;
+        private int posicionX = 50;
+        private int posicionY = 270;
 
         // Variables auxiliares utilizadas para controlar el movimiento del tractor
 
         // Controla el movimiento horizontal del tractor
-        private int x_auxiliar = 0;
+        private int velocidadX = 0;
 
         // Controla el movimiento vertical y el salto del tractor
-        private int y_auxiliar = 0;
+        private int velocidadY = 0;
 
         // Método encargado de mover el tractor y controlar el salto
         // anchoPanel: ancho de la zona de juego (lo informa el controlador)
         public void mover(int anchoPanel) {
 
             // Limita el movimiento dentro de la ventana
-            if (x_inicial + x_auxiliar > 0 && x_inicial + x_auxiliar < anchoPanel - anchoPersonaje) {
-                x_inicial += x_auxiliar;
+            if (posicionX + velocidadX > 0 && posicionX + velocidadX < anchoPanel - anchoPersonaje) {
+                posicionX += velocidadX;
             }
             // Verifica si el jugador está saltando
             if (saltando) {
 
                 // INICIO DEL SALTO
-                if (y_inicial == 270) {
+                if (posicionY == 270) {
                     sube = true;
-                    y_auxiliar = -3;
+                    velocidadY = -3;
                     baja = false;
                 }
 
                 // Punto más alto del salto
-                if (y_inicial == 150) {
+                if (posicionY == 150) {
                     baja = true;
-                    y_auxiliar = 3;
+                    velocidadY = 3;
                     sube = false;
                 }
                 // Movimiento hacia arriba
                 if (sube) {
-                    y_inicial += y_auxiliar;
+                    posicionY += velocidadY;
                 }
                 // Movimiento hacia abajo
                 if (baja) {
-                    y_inicial += y_auxiliar;
+                    posicionY += velocidadY;
 
                     // REGRESO AL SUELO
-                    if (y_inicial >= 270) {
-                        y_inicial = 270;
+                    if (posicionY >= 270) {
+                        posicionY = 270;
                         saltando = false;
                         sube = false;
                         baja = false;
-                        y_auxiliar = 0;
+                        velocidadY = 0;
                     }
                 }
             }
@@ -82,14 +82,14 @@ import java.awt.geom.Ellipse2D;
         // Método que crea las áreas de colisión del tractor
         public Area getBounds() {
 
-            Rectangle forma1 = new Rectangle(x_inicial, y_inicial, 95, 62);
-            carroceria = new Area(forma1);
+            Rectangle formaCarroceria = new Rectangle(posicionX, posicionY, 95, 62);
+            carroceria = new Area(formaCarroceria);
 
-            Ellipse2D forma2 = new Ellipse2D.Double(x_inicial, y_inicial + 28, 48, 48);
-            llantaTrasera = new Area(forma2);
+            Ellipse2D formaLlantaTrasera = new Ellipse2D.Double(posicionX, posicionY + 28, 48, 48);
+            llantaTrasera = new Area(formaLlantaTrasera);
 
-            Ellipse2D forma3 = new Ellipse2D.Double(x_inicial + 73, y_inicial + 39, 38, 38);
-            llantaDelantera = new Area(forma3);
+            Ellipse2D formaLlantaDelantera = new Ellipse2D.Double(posicionX + 73, posicionY + 39, 38, 38);
+            llantaDelantera = new Area(formaLlantaDelantera);
 
             // Une todas las partes del tractor
             tractor = carroceria;
@@ -101,11 +101,11 @@ import java.awt.geom.Ellipse2D;
         // Reinicia la posición del jugador al comenzar otra partida
         public void reset() {
 
-            x_inicial = 50;
-            y_inicial = 270;
+            posicionX = 50;
+            posicionY = 270;
 
-            x_auxiliar = 0;
-            y_auxiliar = 0;
+            velocidadX = 0;
+            velocidadY = 0;
 
             saltando = false;
             sube = false;
@@ -126,13 +126,13 @@ import java.awt.geom.Ellipse2D;
         public int getX() {
 
 
-            return x_inicial;
+            return posicionX;
         }
 
         public int getY() {
 
 
-            return y_inicial;
+            return posicionY;
         }
 
         public int getAncho() {
