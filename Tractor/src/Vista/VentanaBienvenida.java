@@ -14,7 +14,7 @@ public class VentanaBienvenida extends JFrame {
     public VentanaBienvenida() {
 
         setTitle("Bienvenida");
-        setSize(600, 500);
+        setSize(600, 600);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -42,7 +42,7 @@ public class VentanaBienvenida extends JFrame {
         etiquetaLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Nombre materia
-        JLabel materia = new JLabel("Técnicas de Programación");
+        JLabel materia = new JLabel("Programación orientada a objetos");
         materia.setAlignmentX(Component.CENTER_ALIGNMENT);
         // Integrantes
         JLabel integrante1 = new JLabel("Elizabeth Betancur");
