@@ -7,9 +7,9 @@ import java.awt.*;
 // Los eventos de los botones los maneja ControladorBienvenida.
 public class VentanaBienvenida extends JFrame {
 
-    private JButton botonIniciar;
-    private JButton botonInstrucciones;
-    private JButton botonTopJugadores;
+    private JButton iniciar;
+    private JButton instrucciones;
+    private JButton topJugadores;
 
     public VentanaBienvenida() {
 
@@ -28,67 +28,70 @@ public class VentanaBienvenida extends JFrame {
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setOpaque(false);
 
-        ImageIcon iconoFondo = new ImageIcon(getClass().getResource("/Multimedia/FondoBienvenida.jpeg"));
-        JLabel etiquetaFondo = new JLabel(iconoFondo);
-        setContentPane(etiquetaFondo);
+        ImageIcon fondo = new ImageIcon(getClass().getResource("/Multimedia/FondoBienvenida.jpeg"));
+        JLabel imagenFondo = new JLabel(fondo);
+        setContentPane(imagenFondo);
 
-        etiquetaFondo.setLayout(new BorderLayout());
-        etiquetaFondo.add(panel);
+        imagenFondo.setLayout(new BorderLayout());
+        imagenFondo.add(panel);
 
         // Logo
         ImageIcon logo = new ImageIcon(getClass().getResource("/Multimedia/LogoUAM.png"));
         Image imagenEscalada = logo.getImage().getScaledInstance(300, 200, Image.SCALE_SMOOTH);
-        JLabel etiquetaLogo = new JLabel(new ImageIcon(imagenEscalada));
-        etiquetaLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel imagen = new JLabel(new ImageIcon(imagenEscalada));
+        imagen.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Nombre materia
-        JLabel materia = new JLabel("Programación orientada a objetos");
+        JLabel materia = new JLabel("Programacion orientada a objetos");
         materia.setAlignmentX(Component.CENTER_ALIGNMENT);
         // Integrantes
-        JLabel integrante1 = new JLabel("Elizabeth Betancur");
-        integrante1.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel integrantes1 = new JLabel("Elizabeth Betancur");
+        integrantes1.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel integrante2 = new JLabel("Maria Jose Parra");
-        integrante2.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel integrantes2 = new JLabel("Maria Jose Parra");
+        integrantes2.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel integrante3 = new JLabel("Alejandro Castaño");
-        integrante3.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel integrantes3 = new JLabel("Alejandro Castaño");
+        integrantes3.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        botonIniciar = new JButton("INICIAR");
-        botonIniciar.setAlignmentX(Component.CENTER_ALIGNMENT);
+        iniciar = new JButton("INICIAR");
+        iniciar.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        botonInstrucciones = new JButton("INSTRUCCIONES");
-        botonInstrucciones.setAlignmentX(Component.CENTER_ALIGNMENT);
-        botonTopJugadores = new JButton("TOP JUGADORES");
-        botonTopJugadores.setAlignmentX(Component.CENTER_ALIGNMENT);
+        instrucciones = new JButton("INSTRUCCIONES");
+        instrucciones.setAlignmentX(Component.CENTER_ALIGNMENT);
+        topJugadores = new JButton("TOP JUGADORES");
+        topJugadores.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         panel.add(Box.createVerticalStrut(20));
-        panel.add(etiquetaLogo);
+        panel.add(imagen);
         panel.add(Box.createVerticalStrut(20));
         panel.add(titulo);
         panel.add(Box.createVerticalStrut(10));
         panel.add(materia);
         panel.add(Box.createVerticalStrut(10));
-        panel.add(integrante1);
+        panel.add(integrantes1);
         panel.add(Box.createVerticalStrut(10));
-        panel.add(integrante2);
+        panel.add(integrantes2);
         panel.add(Box.createVerticalStrut(10));
-        panel.add(integrante3);
+        panel.add(integrantes3);
         panel.add(Box.createVerticalStrut(20));
-        panel.add(botonIniciar);
-        panel.add(botonInstrucciones);
-        panel.add(botonTopJugadores);
+        panel.add(iniciar);
+        panel.add(instrucciones);
+        panel.add(topJugadores);
     }
 
-    public JButton getBotonIniciar() {
-        return botonIniciar;
+    public JButton getBtnIniciar() {
+
+        return iniciar;
     }
 
-    public JButton getBotonInstrucciones() {
-        return botonInstrucciones;
+    public JButton getBtnInstrucciones() {
+
+        return instrucciones;
     }
 
-    public JButton getBotonTopJugadores() {
-        return botonTopJugadores;
+    public JButton getBtnTopJugadores() {
+
+        return topJugadores;
     }
 }

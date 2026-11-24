@@ -67,11 +67,12 @@ public class VentanaReglas extends JFrame {
         add(panel);
     }
 
-    public JButton getBotonVolver() {
+    public AbstractButton getBotonVolver() {
         return botonVolver;
     }
 
-    public JButton getBotonJugar() {
+    public AbstractButton getBotonJugar() {
+
         return botonJugar;
     }
 }

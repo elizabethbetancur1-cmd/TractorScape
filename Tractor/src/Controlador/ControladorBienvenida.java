@@ -11,6 +11,8 @@ public class ControladorBienvenida {
     private Clip sonidoInicio;
 
     public ControladorBienvenida() {
+
+
         this.vista = new VentanaBienvenida();
     }
 
@@ -22,24 +24,3 @@ public class ControladorBienvenida {
         if (sonidoInicio != null) {
             sonidoInicio.start();
         }
-
-        vista.getBtnIniciar().addActionListener(e -> {
-            detenerMusica();
-            vista.dispose();
-            new ControladorJuego().iniciar();
-        });
-
-        vista.getBtnInstrucciones().addActionListener(e -> {
-            detenerMusica();
-            vista.dispose();
-            new ControladorReglas().iniciar();
-        });
-
-        vista.setVisible(true);
-    }
-
-    public void detenerMusica() {
-
-        ControladorSonido.detener(sonidoInicio);
-    }
-}
