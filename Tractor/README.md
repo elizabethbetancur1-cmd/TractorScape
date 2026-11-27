@@ -1,72 +1,69 @@
-# Tractor Escape
+# TractorScape
 
-Videojuego de escritorio desarrollado en Java con Swing. El jugador controla un tractor que debe saltar sobre vacas, evitar perder sus vidas y acumular puntos.
+Videojuego desarrollado en Java con IntelliJ IDEA. El jugador controla un tractor que debe esquivar vacas, acumular puntos y sobrevivir el mayor tiempo posible.
 
 ## Requisitos
 
 - JDK instalado y configurado en IntelliJ IDEA.
-- IntelliJ IDEA u otro IDE compatible con proyectos Java.
+- IntelliJ IDEA u otro entorno compatible con proyectos Java.
 
-## Abrir y ejecutar en IntelliJ IDEA
+## Abrir y ejecutar el proyecto
 
-1. Descomprime el proyecto.
-2. En IntelliJ, selecciona **File > Open** y abre la carpeta `ProyectoTecnicas` que contiene el archivo `ProyectoTecnicas.iml`.
-3. Espera a que IntelliJ cargue el proyecto y configure el JDK.
-4. Abre `src/Controlador/Principal.java`.
-5. Ejecuta el método `main` de la clase `Principal`.
-
-Los recursos de imágenes y sonido están en `src/Multimedia`. Deben permanecer en esa ruta para que el juego los encuentre.
+1. Descarga o clona el repositorio desde GitHub.
+2. En IntelliJ IDEA, selecciona **File > Open** y abre la carpeta principal `TractorScape`.
+3. Espera a que IntelliJ cargue el módulo `Tractor` y configure el JDK.
+4. Abre `Tractor/src/Vista/Main.java`.
+5. Ejecuta el método `main`.
 
 ## Controles
 
 - **Barra espaciadora:** hacer saltar el tractor.
 
-## Cómo se juega
+## Reglas del juego
 
-- La partida comienza con 3 vidas.
-- Cada vaca que el jugador supera suma un punto.
-- Una colisión con una vaca resta una vida, excepto durante la invencibilidad.
-- Al llegar a 10, 20, 30 o 40 puntos, aumenta el nivel y se activa invencibilidad temporal.
-- Al perder las 3 vidas, se muestra el puntaje, el tiempo y el top de jugadores.
-- Al terminar, se puede volver a la portada o empezar otra partida.
-- La portada incluye acceso al top de jugadores.
+- El jugador comienza con 3 vidas y puede acumular hasta un máximo de 5.
+- Cada vaca normal que el tractor esquiva suma 1 punto.
+- Si una vaca normal toca el tractor, se pierde 1 vida.
+- Al llegar a 10, 20, 30 o 40 puntos, se sube de nivel y comienza una invencibilidad de 10 segundos.
+- Durante la invencibilidad aparece un corazón que avanza hacia el tractor. Al tocarlo, el jugador obtiene 1 vida. Si ya tiene 5 vidas, no recibe otra.
+- El corazón desaparece al tocarlo o al salir de la pantalla. No aparecen vacas durante la invencibilidad.
+- Cuando termina la invencibilidad, la vaca normal reaparece desde la derecha.
+- Al quedarse sin vidas, termina la partida. Se muestra el puntaje, el tiempo y el top de jugadores.
 
 ## Estructura del proyecto
 
-El código está organizado siguiendo el patrón Modelo-Vista-Controlador (MVC):
-
 ```text
-src/
-├── Controlador/
-│   ├── ControladorBienvenida.java
-│   ├── ControladorJuego.java
-│   ├── ControladorReglas.java
-│   ├── ControladorSonido.java
-│   ├── Principal.java
-│   └── Teclado.java
-├── Modelo/
-│   ├── Auto.java
-│   ├── Fondo.java
-│   ├── Juego.java
-│   └── Obstaculo.java
-├── Multimedia/
-│   ├── imágenes del juego
-│   └── archivos de sonido
-└── Vista/
-    ├── PanelJuego.java
-    ├── VentanaBienvenida.java
-    ├── VentanaJuego.java
-    └── VentanaReglas.java
-```
+TractorScape/
+├── .idea/
+│   ├── runConfigurations/
+│   ├── shelf/
+│   ├── .gitignore
+│   ├── misc.xml
+│   ├── modules.xml
+│   ├── uiDesigner.xml
+│   ├── vcs.xml
+│   └── workspace.xml
+├── out/
+├── Tractor/
+│   ├── src/
+│   │   ├── Controlador/
+│   │   ├── Modelo/
+│   │   ├── Multimedia/
+│   │   └── Vista/
+│   │       ├── Main.java
+│   │       └── Ventana.java
+│   └── Tractor.iml
+└── TractorScape.iml
+````
+out/ contiene archivos generados al compilar el proyecto. External Libraries es una sección de IntelliJ IDEA, no una carpeta del proyecto.
 
-- **Modelo:** guarda el estado de la partida y el comportamiento de sus elementos.
-- **Vista:** construye las ventanas y dibuja el juego.
-- **Controlador:** conecta las acciones del jugador con el modelo y la vista, gestiona el ciclo del juego y reproduce sonidos.
+Organización MVC
+- Modelo: contiene los datos y la lógica de los elementos del juego.
+- Vista: contiene las ventanas y los componentes gráficos.
+- Controlador: responde a las acciones del jugador y coordina el modelo con la vista.
+- Multimedia: contiene las imágenes y los sonidos del juego.
+Recursos multimedia
+Las imágenes y los sonidos se encuentran en Tractor/src/Multimedia. Mantén esa carpeta en su ubicación para que el juego pueda cargar los recursos.
+Ranking
+El juego muestra el top 3 de jugadores ordenado por puntaje. El ranking se conserva mientras la aplicación está abierta; al cerrar el programa, los datos se pierden.
 
-## Ranking
-
-El ranking ordena las partidas por puntaje y muestra los tres primeros lugares. Se conserva en memoria mientras la aplicación permanece abierta; al cerrar el programa, los datos del ranking se pierden.
-
-## Recursos multimedia
-
-El directorio `src/Multimedia` contiene el fondo, el logo, las imágenes del tractor y las vacas, y los sonidos de inicio, salto, colisión, música de juego y fin de partida.
