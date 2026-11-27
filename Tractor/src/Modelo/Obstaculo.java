@@ -24,25 +24,26 @@ public class Obstaculo {
 
     // Movimiento normal del obstáculo hacia la izquierda
     public void mover() {
-
         x_inicial += x_auxiliar;
     }
 
     // Indica si el obstáculo ya salió completamente de la pantalla
     public boolean salioDePantalla() {
-
         return x_inicial <= -100;
     }
 
     // Reinicia posición de la vaca (vuelve a aparecer por la derecha)
     public void reaparecer() {
-
         x_inicial = 1300;
+    }
+
+    // Muestra la vaca verde dentro de la zona visible como aviso del bono
+    public void aparecerVacaVerde() {
+        x_inicial = 1180;
     }
 
     // Aumenta la velocidad al subir de nivel
     public void aumentarVelocidad() {
-
         x_auxiliar += -2;
     }
 
@@ -73,22 +74,18 @@ public class Obstaculo {
     }
 
     public int getX() {
-
         return x_inicial;
     }
 
     public int getY() {
-
         return y_inicial;
     }
 
     public int getAncho() {
-
         return anchoObstaculo;
     }
 
     public int getAlto() {
-
         return altoObstaculo;
     }
 }

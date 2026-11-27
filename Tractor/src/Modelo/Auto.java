@@ -126,12 +126,10 @@ public class Auto {
     }
 
     public int getAncho() {
-
         return anchoPersonaje;
     }
 
     public int getAlto() {
-
         return altoPersonaje;
     }
 }
