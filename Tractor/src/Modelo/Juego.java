@@ -8,6 +8,7 @@ public class Juego {
 
     //Sistemas de vida y puntajes
     private int vidas = 3;
+    private static final int MAX_VIDAS = 5;
     private int puntos = 0;
     private int nivel = 1;
 
@@ -20,6 +21,7 @@ public class Juego {
     // Variables para el poder de invencibilidad
     private boolean invencible = false;
     private int contadorInvencible = 0;
+    private boolean vacaVisible = true;
 
     // PROTECCIÓN (CLAVE PARA EVITAR DOBLE DAÑO)
     private boolean protegido = false;
@@ -31,103 +33,102 @@ public class Juego {
     public static int[] tiempos = new int[100];
     public static int totalJugadores = 0;
 
+    // ---------- Reglas del estado de la partida ----------
 
     public void sumarPunto() {
-
         puntos++;
     }
 
     public void subirNivel() {
-
         nivel++;
     }
 
     public void perderVida() {
-
         vidas--;
     }
 
-    public void aumentarTiempo() {
+    // Recupera una vida sin superar el máximo permitido
+    public void recuperarVida() {
+        if (vidas < MAX_VIDAS) {
+            vidas++;
+        }
+    }
 
+    public void aumentarTiempo() {
         tiempo++;
     }
 
     public void restarContadorInvencible() {
-
         contadorInvencible--;
     }
 
+    // ---------- Getters y setters ----------
 
     public boolean isJuegoFinalizado() {
-
         return juegoFinalizado;
     }
 
     public void setJuegoFinalizado(boolean juegoFinalizado) {
-
         this.juegoFinalizado = juegoFinalizado;
     }
 
     public int getVidas() {
-
         return vidas;
     }
 
     public int getPuntos() {
-
         return puntos;
     }
 
     public int getNivel() {
-
         return nivel;
     }
 
     public int getTiempo() {
-
         return tiempo;
     }
 
     public String getNombreJugador() {
-
         return nombreJugador;
     }
 
     public void setNombreJugador(String nombreJugador) {
-
         this.nombreJugador = nombreJugador;
     }
 
     public boolean isInvencible() {
-
         return invencible;
     }
 
     public void setInvencible(boolean invencible) {
-
         this.invencible = invencible;
     }
 
-    public int getContadorInvencible() {
+    public boolean isVacaVisible() {
+        return vacaVisible;
+    }
 
+    public void setVacaVisible(boolean vacaVisible) {
+        this.vacaVisible = vacaVisible;
+    }
+
+    public int getContadorInvencible() {
         return contadorInvencible;
     }
 
     public void setContadorInvencible(int contadorInvencible) {
-
         this.contadorInvencible = contadorInvencible;
     }
 
     public boolean isProtegido() {
-
         return protegido;
     }
 
     public void setProtegido(boolean protegido) {
-
         this.protegido = protegido;
     }
 
+    // ---------- Ranking ----------
 
     // Guarda los datos de una partida terminada en el ranking
     public static void registrarJugador(String nombre, int puntos, int tiempo) {
