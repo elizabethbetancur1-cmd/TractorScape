@@ -1,12 +1,11 @@
 package Modelo;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.util.Base64;
+import java.io.PrintWriter;
+import java.util.Scanner;
 
 // MODELO: estado del juego (vidas, puntos, nivel, tiempo, invencibilidad) y ranking de jugadores
 /**
@@ -47,22 +46,23 @@ public class Juego {
     // (son estáticos para conservar el ranking entre una partida y otra)
     /** Nombres de los jugadores registrados durante la ejecución. */
     public static String[] nombres = new String[100];
+
     /** Puntajes correspondientes a cada jugador registrado. */
     public static int[] puntajes = new int[100];
+
     /** Tiempos de partida, en segundos, de cada jugador registrado. */
     public static int[] tiempos = new int[100];
+
     /** Cantidad de jugadores guardados en los arreglos del ranking. */
     public static int totalJugadores = 0;
 
     /** Archivo local donde se conserva el historial entre ejecuciones del juego. */
-    private static final Path ARCHIVO_RANKING = Paths.get(
-            System.getProperty("user.home"), ".tractorscape", "top_jugadores.csv");
+    private static final File ARCHIVO_RANKING = new File(System.getProperty("user.dir"), "top jugadores.txt");
 
     static {
         cargarRanking();
     }
 
-    // ---------- Reglas del estado de la partida ----------
 
     /** Suma un punto al puntaje actual. */
     public void sumarPunto() {
@@ -96,8 +96,6 @@ public class Juego {
     public void restarContadorInvencible() {
         contadorInvencible--;
     }
-
-    // ---------- Getters y setters ----------
 
     /**
      * Indica si la partida ya finalizó.
@@ -227,7 +225,6 @@ public class Juego {
         this.protegido = protegido;
     }
 
-    // ---------- Ranking ----------
 
     // Guarda los datos de una partida terminada en el ranking
     /**
@@ -247,64 +244,43 @@ public class Juego {
         }
     }
 
-    /**
-     * Carga desde el archivo local los resultados guardados en ejecuciones anteriores.
-     * Los nombres se codifican en Base64 para admitir comas, tildes y otros caracteres.
-     */
+    /** Lee del archivo de texto los resultados de partidas anteriores. */
     private static void cargarRanking() {
-        if (!Files.exists(ARCHIVO_RANKING)) {
+        if (!ARCHIVO_RANKING.exists()) {
             return;
         }
 
-        try {
-            for (String linea : Files.readAllLines(ARCHIVO_RANKING, StandardCharsets.UTF_8)) {
-                if (totalJugadores >= nombres.length) {
-                    break;
-                }
-                String[] datos = linea.split(",", -1);
-                if (datos.length != 3) {
-                    continue;
-                }
-                try {
-                    String nombre = new String(Base64.getUrlDecoder().decode(datos[0]), StandardCharsets.UTF_8);
-                    int puntos = Integer.parseInt(datos[1]);
-                    int tiempo = Integer.parseInt(datos[2]);
-                    nombres[totalJugadores] = nombre;
-                    puntajes[totalJugadores] = puntos;
-                    tiempos[totalJugadores] = tiempo;
-                    totalJugadores++;
-                } catch (IllegalArgumentException registroInvalido) {
-                    // Ignora únicamente la línea dañada y continúa con el resto del historial.
+        try (Scanner lector = new Scanner(ARCHIVO_RANKING)) {
+            while (lector.hasNextLine() && totalJugadores < nombres.length) {
+                String[] datos = lector.nextLine().split(";", 3);
+                if (datos.length == 3) {
+                    try {
+                        nombres[totalJugadores] = datos[0];
+                        puntajes[totalJugadores] = Integer.parseInt(datos[1]);
+                        tiempos[totalJugadores] = Integer.parseInt(datos[2]);
+                        totalJugadores++;
+                    } catch (NumberFormatException registroInvalido) {
+                        // Se ignoran líneas con datos incompletos.
+                    }
                 }
             }
             ordenarRanking();
-        } catch (IOException error) {
-            System.err.println("No se pudo cargar el top de jugadores: " + error.getMessage());
+        } catch (FileNotFoundException error) {
+            System.err.println("No se pudo leer el top: " + error.getMessage());
         }
     }
 
-    /** Guarda el historial en el perfil del usuario para conservarlo al cerrar el juego. */
+    /** Guarda cada resultado en una línea de top_jugadores.txt. */
     private static void guardarRanking() {
-        Path archivoTemporal = ARCHIVO_RANKING.resolveSibling(ARCHIVO_RANKING.getFileName() + ".tmp");
-        try {
-            Files.createDirectories(ARCHIVO_RANKING.getParent());
-            StringBuilder contenido = new StringBuilder();
+        try (PrintWriter escritor = new PrintWriter(new FileWriter(ARCHIVO_RANKING))) {
             for (int i = 0; i < totalJugadores; i++) {
-                String nombreCodificado = Base64.getUrlEncoder().withoutPadding()
-                        .encodeToString(nombres[i].getBytes(StandardCharsets.UTF_8));
-                contenido.append(nombreCodificado).append(',')
-                        .append(puntajes[i]).append(',')
-                        .append(tiempos[i]).append(System.lineSeparator());
+                escritor.println(nombres[i] + ";" + puntajes[i] + ";" + tiempos[i]);
             }
-            Files.write(archivoTemporal, contenido.toString().getBytes(StandardCharsets.UTF_8));
-            try {
-                Files.move(archivoTemporal, ARCHIVO_RANKING,
-                        StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (IOException noSePudoMoverAtomico) {
-                Files.move(archivoTemporal, ARCHIVO_RANKING, StandardCopyOption.REPLACE_EXISTING);
+            if (escritor.checkError()) {
+                System.err.println("No se pudo escribir el archivo: " + ARCHIVO_RANKING.getAbsolutePath());
             }
         } catch (IOException error) {
-            System.err.println("No se pudo guardar el top de jugadores: " + error.getMessage());
+            System.err.println("No se pudo guardar el top: " + error.getMessage());
         }
     }
 
