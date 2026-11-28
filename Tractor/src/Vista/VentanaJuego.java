@@ -3,9 +3,18 @@ package Vista;
 import javax.swing.*;
 
 // VISTA: ventana principal donde se juega ("Tractor Escape")
+/**
+ * Contiene el panel donde se representa la partida.
+ */
+
 public class VentanaJuego extends JFrame {
 
     private final PanelJuego panel;
+
+    /**
+     * Crea una instancia de VentanaJuego.
+     * @param panel dato recibido por este método
+     */
 
     public VentanaJuego(PanelJuego panel) {
         super("Tractor Escape");
@@ -18,6 +27,11 @@ public class VentanaJuego extends JFrame {
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
+
+    /**
+     * Devuelve el panel de juego que contiene esta ventana.
+     * @return resultado de la operación
+     */
 
     public PanelJuego getPanel() {
         return panel;

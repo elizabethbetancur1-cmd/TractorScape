@@ -10,6 +10,10 @@ import java.awt.*;
 
 // VISTA: panel que dibuja el juego (fondo, tractor, vaca y marcadores)
 // Solo lee los datos del modelo; no modifica nada.
+/**
+ * Dibuja el escenario, el tractor, los obstáculos y los indicadores de la partida.
+ */
+
 public class PanelJuego extends JPanel {
 
     private final Juego juego;
@@ -22,6 +26,14 @@ public class PanelJuego extends JPanel {
     private final Image imagenTractor;
     private final Image imagenVaca;
     private final Image imagenCorazon;
+
+    /**
+     * Crea una instancia de PanelJuego.
+     * @param juego dato recibido por este método
+     * @param auto dato recibido por este método
+     * @param obstaculo dato recibido por este método
+     * @param fondo dato recibido por este método
+     */
 
     public PanelJuego(Juego juego, Auto auto, Obstaculo obstaculo, Fondo fondo) {
         this.juego = juego;
@@ -38,6 +50,11 @@ public class PanelJuego extends JPanel {
     }
 
     // Método encargado de dibujar todos los elementos del juego
+    /**
+     * Dibuja todos los elementos visibles de la partida.
+     * @param g dato recibido por este método
+     */
+
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -67,6 +84,11 @@ public class PanelJuego extends JPanel {
             g.drawImage(animal, obstaculo.getX(), obstaculo.getY(), obstaculo.getAlto(), obstaculo.getAncho(), null);
         }
     }
+
+    /**
+     * Dibuja el nombre, puntaje, vidas, nivel, tiempo e invencibilidad.
+     * @param g dato recibido por este método
+     */
 
     public void dibujarPuntaje(Graphics2D g) {
 

@@ -5,11 +5,19 @@ import java.awt.*;
 
 // VISTA: ventana de bienvenida del juego (solo construye la interfaz).
 // Los eventos de los botones los maneja ControladorBienvenida.
+/**
+ * Construye la portada del videojuego y expone sus botones de navegación.
+ */
+
 public class VentanaBienvenida extends JFrame {
 
     private JButton iniciar;
     private JButton instrucciones;
     private JButton topJugadores;
+
+    /**
+     * Crea una instancia de VentanaBienvenida.
+     */
 
     public VentanaBienvenida() {
 
@@ -88,13 +96,28 @@ public class VentanaBienvenida extends JFrame {
         panel.add(topJugadores);
     }
 
+    /**
+     * Devuelve el valor de BtnIniciar.
+     * @return resultado de la operación
+     */
+
     public JButton getBtnIniciar() {
         return iniciar;
     }
 
+    /**
+     * Devuelve el valor de BtnInstrucciones.
+     * @return resultado de la operación
+     */
+
     public JButton getBtnInstrucciones() {
         return instrucciones;
     }
+
+    /**
+     * Devuelve el valor de BtnTopJugadores.
+     * @return resultado de la operación
+     */
 
     public JButton getBtnTopJugadores() {
         return topJugadores;

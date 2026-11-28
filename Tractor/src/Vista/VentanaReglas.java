@@ -5,10 +5,18 @@ import java.awt.*;
 
 // VISTA: ventana con las reglas del juego (solo construye la interfaz).
 // Los eventos de los botones los maneja ControladorReglas.
+/**
+ * Presenta las reglas del juego y los botones para navegar.
+ */
+
 public class VentanaReglas extends JFrame {
 
     private JButton volver;
     private JButton jugar;
+
+    /**
+     * Crea una instancia de VentanaReglas.
+     */
 
     public VentanaReglas() {
 
@@ -77,9 +85,19 @@ public class VentanaReglas extends JFrame {
         fondo.add(contenido);
     }
 
+    /**
+     * Devuelve el valor de BtnVolver.
+     * @return resultado de la operación
+     */
+
     public JButton getBtnVolver() {
         return volver;
     }
+
+    /**
+     * Devuelve el valor de BtnJugar.
+     * @return resultado de la operación
+     */
 
     public JButton getBtnJugar() {
         return jugar;
