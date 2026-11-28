@@ -2,6 +2,7 @@ package Controlador;
 
 import Vista.VentanaReglas;
 
+// CONTROLADOR: maneja los eventos de la ventana de reglas
 public class ControladorReglas {
 
     private final VentanaReglas vista;

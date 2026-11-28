@@ -44,12 +44,36 @@ public class ControladorJuego {
     // Inicializa y arranca una nueva partida
     public void iniciar() {
 
-        // Solicita el nombre del jugador mediante una ventana emergente
-        String nombre = JOptionPane.showInputDialog(null, "Ingrese el nombre del jugador");
+        // Mantiene la música de la portada durante el ingreso del nombre,
+        // incluso al elegir jugar de nuevo después de un Game Over.
+        ControladorBienvenida.reproducirMusicaInicio();
 
-        if (nombre == null || nombre.trim().isEmpty()) {
-            nombre = "Jugador";
+        // Solicita un nombre. Cancelar o cerrar el diálogo regresa a la portada;
+        // un campo vacío muestra un aviso y vuelve a solicitarlo.
+        String nombre;
+        while (true) {
+            nombre = JOptionPane.showInputDialog(null, "Ingrese el nombre del jugador");
+
+            if (nombre == null) {
+                ControladorBienvenida.detenerMusicaInicio();
+                new ControladorBienvenida().iniciar();
+                return;
+            }
+
+            nombre = nombre.trim();
+            if (!nombre.isEmpty()) {
+                break;
+            }
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No se ha ingresado un nombre. Por favor, escribe el nombre del jugador.",
+                    "Nombre requerido",
+                    JOptionPane.WARNING_MESSAGE
+            );
         }
+
+        ControladorBienvenida.detenerMusicaInicio();
 
         // Crea el modelo (todas las variables comienzan en su valor inicial)
         juego = new Juego();
@@ -106,6 +130,32 @@ public class ControladorJuego {
     // Movimiento del obstáculo y reglas de puntaje, nivel y colisión
     private void moverObstaculo() {
 
+        // Durante la invencibilidad solo avanza la vaca verde. Al tocar al
+        // tractor entrega una vida y desaparece hasta que termine el poder.
+        if (juego.isInvencible()) {
+            if (!juego.isVacaVisible()) {
+                return;
+            }
+
+            if (obstaculo.colision(auto)) {
+                juego.recuperarVida();
+                juego.setVacaVisible(false);
+                return;
+            }
+
+            if (obstaculo.salioDePantalla()) {
+                juego.setVacaVisible(false);
+                return;
+            }
+
+            obstaculo.mover();
+            return;
+        }
+
+        if (!juego.isVacaVisible()) {
+            return;
+        }
+
         // Si sale de pantalla
         if (obstaculo.salioDePantalla()) {
             juego.sumarPunto();
@@ -116,6 +166,8 @@ public class ControladorJuego {
             if (puntos == 10 || puntos == 20 || puntos == 30 || puntos == 40) {
                 obstaculo.aumentarVelocidad();
                 juego.subirNivel();
+                obstaculo.aparecerVacaVerde();
+                juego.setVacaVisible(true);
 
                 // Activar invencibilidad
                 juego.setInvencible(true);
@@ -160,14 +212,18 @@ public class ControladorJuego {
         }
 
         juego.setInvencible(true);
-        juego.setContadorInvencible(5);
+        juego.setContadorInvencible(10);
 
         timerInvencible = new Timer(1000, e -> {
 
             juego.restarContadorInvencible();
 
             if (juego.getContadorInvencible() <= 0) {
+                // Aleja la vaca antes de que vuelva a ser normal para evitar
+                // que termine la invencibilidad encima del tractor.
+                obstaculo.reaparecer();
                 juego.setInvencible(false);
+                juego.setVacaVisible(true);
                 juego.setProtegido(true); // evita daño inmediato al salir
 
                 Timer reset = new Timer(300, ev -> juego.setProtegido(false));
@@ -218,7 +274,7 @@ public class ControladorJuego {
         SwingUtilities.invokeLater(this::terminarPartida);
     }
 
-    // Guarda el ranking y pregunta si el jugador quiere volver a jugar
+    // Guarda la partida, muestra el ranking y permite volver a la portada o jugar de nuevo
     private void terminarPartida() {
 
         // Cierra y libera los recursos de la ventana del juego
@@ -229,29 +285,33 @@ public class ControladorJuego {
             Juego.registrarJugador(juego.getNombreJugador(), juego.getPuntos(), juego.getTiempo());
         }
 
-        // Reinicia la partida si el jugador desea volver a jugar
-        int reiniciarJuego = JOptionPane.showConfirmDialog(null, "¿Quieres volver a jugar?");
-
-        if (reiniciarJuego == JOptionPane.YES_OPTION) {
-            new ControladorJuego().iniciar();
-
-            // Ordena y muestra el top de mejores jugadores
-        } else {
-            mostrarRanking();
-        }
-    }
-
-    // Ordena y muestra el top de mejores jugadores
-    private void mostrarRanking() {
-
         Juego.ordenarRanking();
-        String ranking = "TOP JUGADORES\n\n";
+        String ranking = Juego.totalJugadores == 0
+                ? "No hay jugadores registrados aún"
+                : Juego.mostrarRankingRecursivo(0, "");
 
-        if (Juego.totalJugadores == 0) {
-            ranking += "No hay jugadores registrados aún";
+        String resumen = "GAME OVER\n"
+                + "Jugador: " + juego.getNombreJugador() + "\n"
+                + "Puntaje: " + juego.getPuntos() + " puntos\n"
+                + "Tiempo: " + juego.getTiempo() + " segundos\n\n"
+                + "TOP JUGADORES\n\n" + ranking;
+
+        Object[] opciones = {"VOLVER AL INICIO", "JUGAR DE NUEVO"};
+        int opcion = JOptionPane.showOptionDialog(
+                null,
+                resumen,
+                "Fin del juego",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.INFORMATION_MESSAGE,
+                null,
+                opciones,
+                opciones[0]
+        );
+
+        if (opcion == 1) {
+            new ControladorJuego().iniciar();
         } else {
-            ranking += Juego.mostrarRankingRecursivo(0, "");
+            new ControladorBienvenida().iniciar();
         }
-        JOptionPane.showMessageDialog(null, ranking);
     }
 }
