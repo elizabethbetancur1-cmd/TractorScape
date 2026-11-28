@@ -5,6 +5,9 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 
 // MODELO: representa el tractor del jugador (posición, salto y áreas de colisión)
+/**
+ * Representa el tractor, su movimiento, el salto y su forma para detectar colisiones.
+ */
 public class Auto {
 
     // Variables utilizadas para controlar el salto
@@ -31,8 +34,19 @@ public class Auto {
     // Controla el movimiento vertical y el salto del tractor
     private int y_auxiliar = 0;
 
+    /**
+     * Crea el tractor en su posición inicial.
+     */
+    public Auto() {
+    }
+
     // Método encargado de mover el tractor y controlar el salto
     // anchoPanel: ancho de la zona de juego (lo informa el controlador)
+    /**
+     * Actualiza la posición del tractor y controla las fases de su salto.
+     *
+     * @param anchoPanel ancho del área de juego usado para limitar el movimiento horizontal
+     */
     public void mover(int anchoPanel) {
 
         // Limita el movimiento dentro de la ventana
@@ -76,6 +90,11 @@ public class Auto {
     }
 
     // Método que crea las áreas de colisión del tractor
+    /**
+     * Construye la forma que representa el tractor para detectar colisiones.
+     *
+     * @return área de colisión de la carrocería y las ruedas
+     */
     public Area getBounds() {
 
         Rectangle forma1 = new Rectangle(x_inicial, y_inicial, 95, 62);
@@ -95,6 +114,9 @@ public class Auto {
     }
 
     // Reinicia la posición del jugador al comenzar otra partida
+    /**
+     * Restablece la posición y el estado del salto para iniciar otra partida.
+     */
     public void reset() {
 
         x_inicial = 50;
@@ -109,26 +131,54 @@ public class Auto {
     }
 
     // Activa el salto del tractor
+    /**
+     * Activa el salto del tractor.
+     */
     public void saltar() {
         saltando = true;
     }
 
+    /**
+     * Indica si el tractor está saltando.
+     *
+     * @return {@code true} cuando el salto está activo
+     */
     public boolean isSaltando() {
         return saltando;
     }
 
+    /**
+     * Obtiene la coordenada horizontal del tractor.
+     *
+     * @return posición horizontal en píxeles
+     */
     public int getX() {
         return x_inicial;
     }
 
+    /**
+     * Obtiene la coordenada vertical del tractor.
+     *
+     * @return posición vertical en píxeles
+     */
     public int getY() {
         return y_inicial;
     }
 
+    /**
+     * Obtiene el ancho de dibujo del tractor.
+     *
+     * @return ancho en píxeles
+     */
     public int getAncho() {
         return anchoPersonaje;
     }
 
+    /**
+     * Obtiene el alto de dibujo del tractor.
+     *
+     * @return alto en píxeles
+     */
     public int getAlto() {
         return altoPersonaje;
     }
