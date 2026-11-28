@@ -1,74 +1,85 @@
 # TractorScape
 
-Videojuego desarrollado en Java con IntelliJ IDEA. El jugador controla un tractor que debe esquivar vacas, acumular puntos y sobrevivir el mayor tiempo posible.
+Videojuego de escritorio desarrollado en Java con Swing y organizado con el patrón Modelo-Vista-Controlador (MVC). El jugador conduce un tractor, salta sobre vacas, suma puntos y trata de conservar sus vidas.
+
+## Equipo
+
+- Elizabeth Betancur
+- Maria Jose Parra
+- Alejandro Castaño
+
+Git registra quién hizo cada aporte mediante los commits. Para que las contribuciones aparezcan con el nombre correcto en GitHub, cada integrante debe realizar sus commits con su propia cuenta.
 
 ## Requisitos
 
-- JDK instalado y configurado en IntelliJ IDEA.
-- IntelliJ IDEA u otro entorno compatible con proyectos Java.
+- JDK configurado en IntelliJ IDEA.
+- IntelliJ IDEA u otro IDE compatible con proyectos Java.
+- JInput 2.0.10, incluido en `lib/`, para la entrada del joystick o gamepad.
+- Para Windows de 64 bits, las bibliotecas nativas de JInput incluidas en `lib/natives/`.
 
-## Abrir y ejecutar el proyecto
+## Abrir y ejecutar
 
-1. Descarga o clona el repositorio desde GitHub.
-2. En IntelliJ IDEA, selecciona **File > Open** y abre la carpeta principal `TractorScape`.
+1. Clona el repositorio o descarga el proyecto.
+2. En IntelliJ IDEA, selecciona **File → Open** y abre la carpeta raíz `TractorScape`.
 3. Espera a que IntelliJ cargue el módulo `Tractor` y configure el JDK.
-4. Abre `Tractor/src/Vista/Main.java`.
-5. Ejecuta el método `main`.
+4. Abre `Tractor/src/Controlador/Principal.java`.
+5. Ejecuta el método `main` de `Principal`.
+
+Mantén la carpeta `Tractor/src/Multimedia` en su ubicación para que el juego encuentre las imágenes y los sonidos.
 
 ## Controles
 
-- **Barra espaciadora:** hacer saltar el tractor.
+- **Barra espaciadora:** hace saltar el tractor.
+- **Joystick o gamepad compatible:** al presionar un botón durante la partida, el tractor salta. Conecta el mando antes de iniciar el juego.
+
+Si el juego no detecta el mando, muestra un aviso con información de diagnóstico y permite jugar con la barra espaciadora.
 
 ## Reglas del juego
 
-- El jugador comienza con 3 vidas y puede acumular hasta un máximo de 5.
+- La partida comienza con 3 vidas. El máximo es 5.
 - Cada vaca normal que el tractor esquiva suma 1 punto.
-- Si una vaca normal toca el tractor, se pierde 1 vida.
+- Chocar con una vaca normal resta 1 vida.
 - Al llegar a 10, 20, 30 o 40 puntos, se sube de nivel y comienza una invencibilidad de 10 segundos.
-- Durante la invencibilidad aparece un corazón que avanza hacia el tractor. Al tocarlo, el jugador obtiene 1 vida. Si ya tiene 5 vidas, no recibe otra.
-- El corazón desaparece al tocarlo o al salir de la pantalla. No aparecen vacas durante la invencibilidad.
-- Cuando termina la invencibilidad, la vaca normal reaparece desde la derecha.
-- Al quedarse sin vidas, termina la partida. Se muestra el puntaje, el tiempo y el top de jugadores.
+- Durante la invencibilidad aparece un corazón. Al tocarlo, se obtiene 1 vida, siempre que no se haya alcanzado el máximo de 5. Después de tocarlo, desaparece.
+- Durante ese periodo no aparece la vaca normal. Cuando termina, la vaca normal reaparece desde el lado derecho.
+- Al quedarse sin vidas, se muestra el puntaje, el tiempo y el top de jugadores. Desde allí se puede volver a la portada o iniciar otra partida.
 
 ## Estructura del proyecto
 
 ```text
 TractorScape/
-├── .idea/
-│   ├── runConfigurations/
-│   ├── shelf/
-│   ├── .gitignore
-│   ├── misc.xml
-│   ├── modules.xml
-│   ├── uiDesigner.xml
-│   ├── vcs.xml
-│   └── workspace.xml
-├── out/
+├── .idea/                         Configuración del proyecto en IntelliJ
+├── docs/
+│   └── javadoc/                   Documentación HTML generada con JavaDoc
+│       └── index.html
+├── lib/
+│   ├── jinput-2.0.10.jar
+│   ├── jinput-2.0.10-natives-all.jar
+│   └── natives/                   Bibliotecas nativas de Windows
 ├── Tractor/
 │   ├── src/
-│   │   ├── Controlador/
-│   │   ├── Modelo/
-│   │   ├── Multimedia/
-│   │   └── Vista/
-│   │       ├── Main.java
-│   │       └── Ventana.java
+│   │   ├── Controlador/           Eventos, controles y coordinación MVC
+│   │   ├── Modelo/                Estado y reglas de la partida
+│   │   ├── Multimedia/            Imágenes y sonidos
+│   │   └── Vista/                 Ventanas y paneles del juego
 │   └── Tractor.iml
-└── TractorScape.iml
+├── README.md
+└── .gitignore
 ```
 
-> `out/` contiene archivos generados al compilar el proyecto. **External Libraries** es una sección de IntelliJ IDEA, no una carpeta del proyecto.
+`out/` puede aparecer en IntelliJ después de compilar; contiene archivos generados y no forma parte del código fuente.
+
+## JavaDoc
+
+La documentación HTML está en `docs/javadoc/`. Abre [`docs/javadoc/index.html`](docs/javadoc/index.html) en un navegador para navegar por las clases y sus métodos.
 
 ## Organización MVC
 
-- **Modelo:** contiene los datos y la lógica de los elementos del juego.
-- **Vista:** contiene las ventanas y los componentes gráficos.
-- **Controlador:** responde a las acciones del jugador y coordina el modelo con la vista.
-- **Multimedia:** contiene las imágenes y los sonidos del juego.
-
-## Recursos multimedia
-
-Las imágenes y los sonidos se encuentran en `Tractor/src/Multimedia`. Mantén esa carpeta en su ubicación para que el juego pueda cargar los recursos.
+- **Modelo:** mantiene el estado de la partida, los jugadores, las vidas, los puntos y los niveles.
+- **Vista:** presenta la portada, las reglas, el juego y los resultados.
+- **Controlador:** conecta los eventos del teclado y del mando con el modelo y la vista.
+- **Multimedia:** almacena los recursos gráficos y de audio usados por el juego.
 
 ## Ranking
 
-El juego muestra el top 3 de jugadores ordenado por puntaje. El ranking se conserva mientras la aplicación está abierta; al cerrar el programa, los datos se pierden.
+El ranking muestra hasta los 3 mejores jugadores y se conserva mientras la aplicación permanece abierta. Al cerrar el programa, los datos del ranking se pierden.
