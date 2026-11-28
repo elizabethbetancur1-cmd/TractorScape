@@ -21,7 +21,7 @@ public class PanelJuego extends JPanel {
     private final Image imagenFondo;
     private final Image imagenTractor;
     private final Image imagenVaca;
-    private final Image imagenVacaVerde;
+    private final Image imagenCorazon;
 
     public PanelJuego(Juego juego, Auto auto, Obstaculo obstaculo, Fondo fondo) {
         this.juego = juego;
@@ -32,53 +32,55 @@ public class PanelJuego extends JPanel {
         imagenFondo = new ImageIcon(getClass().getResource("/Multimedia/fondo.jpg")).getImage();
         imagenTractor = new ImageIcon(getClass().getResource("/Multimedia/tractor.png")).getImage();
         imagenVaca = new ImageIcon(getClass().getResource("/Multimedia/vaquita.png")).getImage();
-        imagenVacaVerde = new ImageIcon(getClass().getResource("/Multimedia/VacaVerde2.png")).getImage();
+        imagenCorazon = new ImageIcon(getClass().getResource("/Multimedia/corazon.png")).getImage();
 
         setFocusable(true);
     }
 
     // Método encargado de dibujar todos los elementos del juego
     @Override
-    public void paintComponent(Graphics graficos) {
-        super.paintComponent(graficos);
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
 
-        Graphics2D graficos2D = (Graphics2D) graficos;
-        dibujarFondo(graficos2D);
-        dibujarAuto(graficos2D);
-        dibujarObstaculo(graficos2D);
-        dibujarPuntaje(graficos2D);
+        Graphics2D g2 = (Graphics2D) g;
+        dibujarFondo(g2);
+        dibujarAuto(g2);
+        dibujarObstaculo(g2);
+        dibujarPuntaje(g2);
     }
 
     // Dibuja el fondo en pantalla
-    private void dibujarFondo(Graphics2D graficos2D) {
-        graficos2D.drawImage(imagenFondo, fondo.getX1(), fondo.getY1(), fondo.getAnchFondo(), fondo.getAltoFondo(), null);
-        graficos2D.drawImage(imagenFondo, fondo.getX2(), fondo.getY2(), fondo.getAnchFondo(), fondo.getAltoFondo(), null);
+    private void dibujarFondo(Graphics2D g) {
+        g.drawImage(imagenFondo, fondo.getX1(), fondo.getY1(), fondo.getAnchFondo(), fondo.getAltoFondo(), null);
+        g.drawImage(imagenFondo, fondo.getX2(), fondo.getY2(), fondo.getAnchFondo(), fondo.getAltoFondo(), null);
     }
 
     // Dibuja el tractor en pantalla
-    private void dibujarAuto(Graphics2D graficos2D) {
-        graficos2D.drawImage(imagenTractor, auto.getX(), auto.getY(), auto.getAncho(), auto.getAlto(), null);
+    private void dibujarAuto(Graphics2D g) {
+        g.drawImage(imagenTractor, auto.getX(), auto.getY(), auto.getAncho(), auto.getAlto(), null);
     }
 
     // Dibujar obstáculo (cambia de imagen si el jugador es invencible)
-    private void dibujarObstaculo(Graphics2D graficos2D) {
-        Image imagenAnimal = juego.isInvencible() ? imagenVacaVerde : imagenVaca;
-        graficos2D.drawImage(imagenAnimal, obstaculo.getX(), obstaculo.getY(), obstaculo.getAncho(), obstaculo.getAlto(), null);
+    private void dibujarObstaculo(Graphics2D g) {
+        if (juego.isVacaVisible()) {
+            Image animal = juego.isInvencible() ? imagenCorazon : imagenVaca;
+            g.drawImage(animal, obstaculo.getX(), obstaculo.getY(), obstaculo.getAlto(), obstaculo.getAncho(), null);
+        }
     }
 
-    private void dibujarPuntaje(Graphics2D graficos2D) {
+    public void dibujarPuntaje(Graphics2D g) {
 
-        graficos2D.setFont(new Font("Arial", Font.BOLD, 30));
-        graficos2D.setColor(Color.BLACK);
+        g.setFont(new Font("Arial", Font.BOLD, 30));
+        g.setColor(Color.BLACK);
 
-        graficos2D.drawString("Jugador: " + juego.getNombreJugador(), 20, 70);
-        graficos2D.drawString("Puntos: " + juego.getPuntos(), 950, 30);
-        graficos2D.drawString("Vidas: " + juego.getVidas(), 20, 30);
-        graficos2D.drawString("Nivel: " + juego.getNivel(), 500, 30);
-        graficos2D.drawString("Tiempo: " + juego.getTiempo(), 700, 30);
+        g.drawString("Jugador: " + juego.getNombreJugador(), 20, 70);
+        g.drawString("Puntos: " + juego.getPuntos(), 950, 30);
+        g.drawString("Vidas: " + juego.getVidas(), 20, 30);
+        g.drawString("Nivel: " + juego.getNivel(), 500, 30);
+        g.drawString("Tiempo: " + juego.getTiempo(), 700, 30);
 
         if (juego.isInvencible()) {
-            graficos2D.drawString("INVENCIBLE: " + juego.getContadorInvencible() + "s", 430, 70);
+            g.drawString("INVENCIBLE: " + juego.getContadorInvencible() + "s", 430, 70);
         }
     }
 }

@@ -7,72 +7,81 @@ import java.awt.*;
 // Los eventos de los botones los maneja ControladorReglas.
 public class VentanaReglas extends JFrame {
 
-    private JButton botonVolver;
-    private JButton botonJugar;
+    private JButton volver;
+    private JButton jugar;
 
     public VentanaReglas() {
 
         setTitle("Reglas del Juego");
-        setSize(650, 400);
+        setSize(850, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(Color.WHITE);
+        ImageIcon fondoOriginal = new ImageIcon(
+                getClass().getResource("/Multimedia/FondoReglas.png")
+        );
+        Image fondoEscalado = fondoOriginal.getImage().getScaledInstance(850, 700, Image.SCALE_SMOOTH);
+        JLabel fondo = new JLabel(new ImageIcon(fondoEscalado));
+        fondo.setLayout(new GridBagLayout());
+        setContentPane(fondo);
 
-        JLabel titulo = new JLabel("REGLAS DEL JUEGO");
-        titulo.setFont(new Font("Arial", Font.BOLD, 25));
-        titulo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JPanel contenido = new JPanel(new BorderLayout(0, 14));
+        contenido.setPreferredSize(new Dimension(760, 610));
+        contenido.setBorder(BorderFactory.createEmptyBorder(18, 26, 18, 26));
+        contenido.setBackground(new Color(255, 255, 255, 225));
 
-        JLabel regla1 = new JLabel("1. El jugador comienza con 3 vidas.");
-        regla1.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel titulo = new JLabel("REGLAS DEL JUEGO", SwingConstants.CENTER);
+        titulo.setFont(new Font("Arial", Font.BOLD, 28));
+        titulo.setForeground(new Color(35, 70, 35));
+        contenido.add(titulo, BorderLayout.NORTH);
 
-        JLabel regla2 = new JLabel("2. Si es impactado por una vaca pierde una vida.");
-        regla2.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JPanel listaReglas = new JPanel();
+        listaReglas.setLayout(new BoxLayout(listaReglas, BoxLayout.Y_AXIS));
+        listaReglas.setOpaque(false);
 
-        JLabel regla3 = new JLabel("3. El juego consta de 4 niveles de 10 puntos cada uno.");
-        regla3.setAlignmentX(Component.CENTER_ALIGNMENT);
+        String[] reglas = {
+                "1. Comienzas con 3 vidas y puedes tener hasta un máximo de 5.",
+                "2. Presiona la barra espaciadora para hacer saltar el tractor y esquivar las vacas.",
+                "3. Cada vaca normal que esquivas suma 1 punto.",
+                "4. Si una vaca normal toca el tractor, pierdes 1 vida. La partida termina al quedarte sin vidas.",
+                "5. Al llegar a 10, 20, 30 o 40 puntos, subes de nivel y comienza una invencibilidad de 10 segundos.",
+                "6. Durante la invencibilidad aparece un corazón que avanza hacia el tractor. Tócalo para ganar 1 vida; si ya tienes 5, no recibes otra.",
+                "7. El corazón desaparece al tocarlo o si sale de la pantalla. No aparecen vacas durante la invencibilidad.",
+                "8. Cuando termina la invencibilidad, la vaca normal reaparece desde la derecha.",
+                "9. Al terminar la partida se muestra tu puntaje, tiempo y el top 3. Puedes volver a la portada o jugar de nuevo."
+        };
 
-        JLabel regla4 = new JLabel("4. Cuando el número de vidas llegue a 0, el jugador pierde la partida");
-        regla4.setAlignmentX(Component.CENTER_ALIGNMENT);
+        for (String regla : reglas) {
+            JLabel texto = new JLabel("<html><div style='width:690px'>" + regla + "</div></html>");
+            texto.setFont(new Font("Arial", Font.PLAIN, 17));
+            texto.setForeground(new Color(30, 45, 30));
+            texto.setAlignmentX(Component.LEFT_ALIGNMENT);
+            listaReglas.add(texto);
+            listaReglas.add(Box.createVerticalStrut(12));
+        }
 
-        JLabel regla5 = new JLabel("5. Cada 10 puntos superados aumenta la velocidad de movimiento de los enemigos.");
-        regla5.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JScrollPane desplazamiento = new JScrollPane(listaReglas);
+        desplazamiento.setBorder(null);
+        desplazamiento.setOpaque(false);
+        desplazamiento.getViewport().setOpaque(false);
+        contenido.add(desplazamiento, BorderLayout.CENTER);
 
-        botonVolver = new JButton("VOLVER");
-        botonVolver.setAlignmentX(Component.CENTER_ALIGNMENT);
+        volver = new JButton("VOLVER");
+        jugar = new JButton("JUGAR");
+        JPanel botones = new JPanel(new FlowLayout(FlowLayout.CENTER, 18, 0));
+        botones.setOpaque(false);
+        botones.add(volver);
+        botones.add(jugar);
+        contenido.add(botones, BorderLayout.SOUTH);
 
-        botonJugar = new JButton("JUGAR");
-        botonJugar.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        panel.add(Box.createVerticalStrut(20));
-        panel.add(titulo);
-        panel.add(Box.createVerticalStrut(20));
-        panel.add(regla1);
-        panel.add(Box.createVerticalStrut(10));
-        panel.add(regla2);
-        panel.add(Box.createVerticalStrut(10));
-        panel.add(regla3);
-        panel.add(Box.createVerticalStrut(10));
-        panel.add(regla4);
-        panel.add(Box.createVerticalStrut(10));
-        panel.add(regla5);
-        panel.add(Box.createVerticalStrut(30));
-        panel.add(botonJugar);
-        panel.add(Box.createVerticalStrut(15));
-        panel.add(botonVolver);
-
-
-        add(panel);
+        fondo.add(contenido);
     }
 
-    public AbstractButton getBotonVolver() {
-        return botonVolver;
+    public JButton getBtnVolver() {
+        return volver;
     }
 
-    public AbstractButton getBotonJugar() {
-
-        return botonJugar;
+    public JButton getBtnJugar() {
+        return jugar;
     }
 }

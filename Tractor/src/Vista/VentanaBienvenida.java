@@ -43,15 +43,23 @@ public class VentanaBienvenida extends JFrame {
 
         //Nombre materia
         JLabel materia = new JLabel("Programacion orientada a objetos");
+        materia.setFont(new Font("Arial", Font.BOLD, 20));
+        materia.setForeground(new Color(25, 45, 35));
         materia.setAlignmentX(Component.CENTER_ALIGNMENT);
         // Integrantes
         JLabel integrantes1 = new JLabel("Elizabeth Betancur");
+        integrantes1.setFont(new Font("Arial", Font.BOLD, 18));
+        integrantes1.setForeground(new Color(25, 45, 35));
         integrantes1.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel integrantes2 = new JLabel("Maria Jose Parra");
+        integrantes2.setFont(new Font("Arial", Font.BOLD, 18));
+        integrantes2.setForeground(new Color(25, 45, 35));
         integrantes2.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel integrantes3 = new JLabel("Alejandro Castaño");
+        integrantes3.setFont(new Font("Arial", Font.BOLD, 18));
+        integrantes3.setForeground(new Color(25, 45, 35));
         integrantes3.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         iniciar = new JButton("INICIAR");
@@ -81,17 +89,14 @@ public class VentanaBienvenida extends JFrame {
     }
 
     public JButton getBtnIniciar() {
-
         return iniciar;
     }
 
     public JButton getBtnInstrucciones() {
-
         return instrucciones;
     }
 
     public JButton getBtnTopJugadores() {
-
         return topJugadores;
     }
 }
