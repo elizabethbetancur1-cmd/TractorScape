@@ -5,16 +5,29 @@ import Vista.VentanaBienvenida;
 import javax.sound.sampled.Clip;
 
 // CONTROLADOR: maneja los eventos de la ventana de bienvenida
+/**
+ * Conecta los botones de la portada con el inicio, las instrucciones y el ranking.
+ */
+
 public class ControladorBienvenida {
 
     private final VentanaBienvenida vista;
     private static Clip sonidoInicio;
 
+    /**
+     * Crea una instancia de ControladorBienvenida.
+     */
+
     public ControladorBienvenida() {
+
         this.vista = new VentanaBienvenida();
     }
 
     // Reproduce la música, conecta los botones y muestra la ventana
+    /**
+     * Inicia la música de portada, conecta sus botones y muestra la ventana.
+     */
+
     public void iniciar() {
 
         reproducirMusicaInicio();
@@ -34,6 +47,10 @@ public class ControladorBienvenida {
         vista.setVisible(true);
     }
 
+    /**
+     * Inicia en bucle la música de portada si todavía no está reproduciéndose.
+     */
+
     public static void reproducirMusicaInicio() {
         if (sonidoInicio == null || !sonidoInicio.isOpen()) {
             sonidoInicio = ControladorSonido.cargarSonido("/Resource/AudioInicio.wav");
@@ -45,10 +62,18 @@ public class ControladorBienvenida {
         }
     }
 
+    /**
+     * Detiene y libera la música de portada.
+     */
+
     public void detenerMusica() {
         ControladorSonido.detener(sonidoInicio);
         sonidoInicio = null;
     }
+
+    /**
+     * Detiene la música de portada desde cualquier controlador.
+     */
 
     public static void detenerMusicaInicio() {
         ControladorSonido.detener(sonidoInicio);

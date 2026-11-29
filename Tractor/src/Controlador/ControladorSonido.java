@@ -6,9 +6,23 @@ import javax.sound.sampled.Clip;
 import java.net.URL;
 
 // CONTROLADOR: se encarga de cargar y detener los sonidos del videojuego
+/**
+ * Carga, reproduce y detiene los sonidos utilizados por el videojuego.
+ */
+
 public class ControladorSonido {
 
-    // Metodo encargado de cargar archivos de sonido del videojuego
+    /** Crea el controlador de utilidades de audio. */
+    public ControladorSonido() {
+    }
+
+    // Método encargado de cargar archivos de sonido del videojuego
+    /**
+     * Carga un sonido de los recursos del proyecto.
+     * @param ruta dato recibido por este método
+     * @return resultado de la operación
+     */
+
     public static Clip cargarSonido(String ruta) {
 
         try {
@@ -34,6 +48,11 @@ public class ControladorSonido {
     }
 
     // Reproduce un sonido desde el inicio (si se cargó correctamente)
+    /**
+     * Reproduce un clip desde el comienzo si está disponible.
+     * @param clip dato recibido por este método
+     */
+
     public static void reproducir(Clip clip) {
         if (clip != null) {
             clip.stop();
@@ -43,6 +62,11 @@ public class ControladorSonido {
     }
 
     // Detiene y libera un sonido (si se cargó correctamente)
+    /**
+     * Detiene y libera un clip si está disponible.
+     * @param clip dato recibido por este método
+     */
+
     public static void detener(Clip clip) {
         if (clip != null) {
             clip.stop();
