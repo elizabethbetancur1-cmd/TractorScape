@@ -41,15 +41,15 @@ public class PanelJuego extends JPanel {
         this.obstaculo = obstaculo;
         this.fondo = fondo;
 
-        imagenFondo = new ImageIcon(getClass().getResource("/Multimedia/fondo.jpg")).getImage();
-        imagenTractor = new ImageIcon(getClass().getResource("/Multimedia/tractor.png")).getImage();
-        imagenVaca = new ImageIcon(getClass().getResource("/Multimedia/vaquita.png")).getImage();
-        imagenCorazon = new ImageIcon(getClass().getResource("/Multimedia/corazon.png")).getImage();
+        imagenFondo = new ImageIcon(getClass().getResource("/Resource/fondo.jpg")).getImage();
+        imagenTractor = new ImageIcon(getClass().getResource("/Resource/tractor.png")).getImage();
+        imagenVaca = new ImageIcon(getClass().getResource("/Resource/vaquita.png")).getImage();
+        imagenCorazon = new ImageIcon(getClass().getResource("/Resource/corazon.png")).getImage();
 
         setFocusable(true);
     }
 
-    // Método encargado de dibujar todos los elementos del juego
+    // Metodo encargado de dibujar todos los elementos del juego
     /**
      * Dibuja todos los elementos visibles de la partida.
      * @param g dato recibido por este método

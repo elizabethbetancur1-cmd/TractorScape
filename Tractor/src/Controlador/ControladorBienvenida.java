@@ -36,7 +36,7 @@ public class ControladorBienvenida {
 
     public static void reproducirMusicaInicio() {
         if (sonidoInicio == null || !sonidoInicio.isOpen()) {
-            sonidoInicio = ControladorSonido.cargarSonido("/Multimedia/AudioInicio.wav");
+            sonidoInicio = ControladorSonido.cargarSonido("/Resource/AudioInicio.wav");
         }
         if (sonidoInicio != null && !sonidoInicio.isRunning()) {
             sonidoInicio.setFramePosition(0);

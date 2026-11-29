@@ -87,10 +87,10 @@ public class ControladorJuego {
         ventana = new VentanaJuego(panel);
 
         // Sonidos
-        sonidoChoque = ControladorSonido.cargarSonido("/Multimedia/ChoqueVaca.wav");
-        sonidoSalto = ControladorSonido.cargarSonido("/Multimedia/salto.wav");
-        sonidoGamerOver = ControladorSonido.cargarSonido("/Multimedia/sonidoGamerOver (1).wav");
-        sonidoMusicafondo = ControladorSonido.cargarSonido("/Multimedia/MusicaFondo.wav");
+        sonidoChoque = ControladorSonido.cargarSonido("/Resource/ChoqueVaca.wav");
+        sonidoSalto = ControladorSonido.cargarSonido("/Resource/salto.wav");
+        sonidoGamerOver = ControladorSonido.cargarSonido("/Resource/sonidoGamerOver (1).wav");
+        sonidoMusicafondo = ControladorSonido.cargarSonido("/Resource/MusicaFondo.wav");
 
         if (sonidoMusicafondo != null) {
             sonidoMusicafondo.loop(Clip.LOOP_CONTINUOUSLY);
