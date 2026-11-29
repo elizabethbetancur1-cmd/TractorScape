@@ -11,7 +11,9 @@ import java.awt.*;
 
 public class VentanaReglas extends JFrame {
 
+    /** Botón para regresar a la portada. */
     private JButton volver;
+    /** Botón para iniciar una partida desde las reglas. */
     private JButton jugar;
 
     /**
@@ -26,7 +28,7 @@ public class VentanaReglas extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         ImageIcon fondoOriginal = new ImageIcon(
-                getClass().getResource("/Multimedia/FondoReglas.png")
+                getClass().getResource("/Resource/FondoReglas.png")
         );
         Image fondoEscalado = fondoOriginal.getImage().getScaledInstance(850, 700, Image.SCALE_SMOOTH);
         JLabel fondo = new JLabel(new ImageIcon(fondoEscalado));
@@ -49,7 +51,7 @@ public class VentanaReglas extends JFrame {
 
         String[] reglas = {
                 "1. Comienzas con 3 vidas y puedes tener hasta un máximo de 5.",
-                "2. Presiona la barra espaciadora para hacer saltar el tractor y esquivar las vacas.",
+                "2. Presiona la barra espaciadora para hacer saltar el tractor y esquivar las vacas o en su defecto el joystick",
                 "3. Cada vaca normal que esquivas suma 1 punto.",
                 "4. Si una vaca normal toca el tractor, pierdes 1 vida. La partida termina al quedarte sin vidas.",
                 "5. Al llegar a 10, 20, 30 o 40 puntos, subes de nivel y comienza una invencibilidad de 10 segundos.",

@@ -11,8 +11,11 @@ import java.awt.*;
 
 public class VentanaBienvenida extends JFrame {
 
+    /** Botón que comienza una partida. */
     private JButton iniciar;
+    /** Botón que abre la ventana con las reglas. */
     private JButton instrucciones;
+    /** Botón que muestra el ranking de jugadores. */
     private JButton topJugadores;
 
     /**
@@ -36,7 +39,7 @@ public class VentanaBienvenida extends JFrame {
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setOpaque(false);
 
-        ImageIcon fondo = new ImageIcon(getClass().getResource("/Multimedia/FondoBienvenida.jpeg"));
+        ImageIcon fondo = new ImageIcon(getClass().getResource("/Resource/FondoBienvenida.jpeg"));
         JLabel imagenFondo = new JLabel(fondo);
         setContentPane(imagenFondo);
 
@@ -44,7 +47,7 @@ public class VentanaBienvenida extends JFrame {
         imagenFondo.add(panel);
 
         // Logo
-        ImageIcon logo = new ImageIcon(getClass().getResource("/Multimedia/LogoUAM.png"));
+        ImageIcon logo = new ImageIcon(getClass().getResource("/Resource/LogoUAM.png"));
         Image imagenEscalada = logo.getImage().getScaledInstance(300, 200, Image.SCALE_SMOOTH);
         JLabel imagen = new JLabel(new ImageIcon(imagenEscalada));
         imagen.setAlignmentX(Component.CENTER_ALIGNMENT);

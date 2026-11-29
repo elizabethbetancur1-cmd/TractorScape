@@ -9,6 +9,7 @@ import javax.swing.*;
 
 public class VentanaJuego extends JFrame {
 
+    /** Panel que dibuja los elementos de la partida. */
     private final PanelJuego panel;
 
     /**
