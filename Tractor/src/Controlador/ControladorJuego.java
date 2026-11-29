@@ -221,30 +221,22 @@ public class ControladorJuego {
 
     // Movimiento del obstáculo y reglas de puntaje, nivel y colisión
     private void moverObstaculo() {
-
-        // Durante la invencibilidad solo avanza la vaca verde. Al tocar al
-        // tractor entrega una vida y desaparece hasta que termine el poder.
-        if (juego.isInvencible()) {
-            if (!juego.isVacaVisible()) {
-                return;
-            }
-
-            if (obstaculo.colision(auto)) {
-                juego.recuperarVida();
-                juego.setVacaVisible(false);
-                return;
-            }
-
-            if (obstaculo.salioDePantalla()) {
-                juego.setVacaVisible(false);
-                return;
-            }
-
-            obstaculo.mover();
+        if (!juego.isVacaVisible()) {
             return;
         }
 
-        if (!juego.isVacaVisible()) {
+        // El corazón concede una vida como máximo una vez por nivel.
+        if (juego.isInvencible() && juego.isCorazonVisible()) {
+            if (obstaculo.colision(auto)) {
+                juego.recuperarVida();
+                juego.setCorazonVisible(false);
+                obstaculo.reaparecer();
+            } else if (obstaculo.salioDePantalla()) {
+                juego.setCorazonVisible(false);
+                obstaculo.reaparecer();
+            } else {
+                obstaculo.mover();
+            }
             return;
         }
 
@@ -260,6 +252,7 @@ public class ControladorJuego {
                 juego.subirNivel();
                 obstaculo.aparecerVacaVerde();
                 juego.setVacaVisible(true);
+                juego.setCorazonVisible(true);
 
                 // Activar invencibilidad
                 juego.setInvencible(true);
@@ -269,13 +262,12 @@ public class ControladorJuego {
         } else {
             // Detectar colisión
             if (obstaculo.colision(auto)) {
-
-                // Solo quitar vida si NO es invencible
                 if (!juego.isInvencible()) {
                     pierdeVida();
-
-                    // Reiniciar posición de la vaca
                     obstaculo.reaparecer();
+                } else {
+                    // Durante el poder las vacas siguen cruzando, pero no dañan.
+                    obstaculo.mover();
                 }
 
             } else {
@@ -308,17 +300,16 @@ public class ControladorJuego {
         }
 
         juego.setInvencible(true);
-        juego.setContadorInvencible(10);
+        juego.setContadorInvencible(5);
 
         timerInvencible = new Timer(1000, e -> {
 
             juego.restarContadorInvencible();
 
             if (juego.getContadorInvencible() <= 0) {
-                // Aleja la vaca antes de que vuelva a ser normal para evitar
-                // que termine la invencibilidad encima del tractor.
-                obstaculo.reaparecer();
                 juego.setInvencible(false);
+                juego.setCorazonVisible(false);
+                obstaculo.reaparecer();
                 juego.setVacaVisible(true);
                 juego.setProtegido(true); // evita daño inmediato al salir
 
