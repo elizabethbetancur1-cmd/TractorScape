@@ -82,4 +82,5 @@ La documentación HTML está en `docs/javadoc/`. Abre [`docs/javadoc/index.html`
 
 ## Ranking
 
-El ranking muestra hasta los 3 mejores jugadores y se conserva mientras la aplicación permanece abierta. Al cerrar el programa, los datos del ranking se pierden.
+El ranking muestra hasta los 3 mejores jugadores y se conserva mientras la aplicación permanece abierta. Al cerrar el programa, los datos de los jugadores quedan guardados en el archivo top jugadores.txt
+
