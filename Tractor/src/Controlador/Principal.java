@@ -15,7 +15,7 @@ public class Principal {
 
     /**
      * Inicia la aplicación en el hilo de eventos de Swing.
-     * @param args dato recibido por este método
+     * @param args dato recibido por este metodo
      */
 
     public static void main(String[] args) {

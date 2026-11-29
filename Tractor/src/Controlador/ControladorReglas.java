@@ -14,12 +14,12 @@ public class ControladorReglas {
     // Conecta los botones y muestra la ventana
     public void iniciar() {
 
-        vista.getBotonVolver().addActionListener(e -> {
+        vista.getBtnVolver().addActionListener(e -> {
             vista.dispose();
             new ControladorBienvenida().iniciar();
         });
 
-        vista.getBotonJugar().addActionListener(e -> {
+        vista.getBtnJugar().addActionListener(e -> {
             vista.dispose();
             new ControladorJuego().iniciar();
         });
