@@ -90,6 +90,7 @@ public class Fondo {
      * @return coordenada y en píxeles
      */
     public int getY2() {
+
         return y2;
     }
 }
