@@ -38,6 +38,7 @@ public class Juego {
     private boolean invencible = false;
     private int contadorInvencible = 0;
     private boolean vacaVisible = true;
+    private boolean corazonVisible = false;
 
     // PROTECCIÓN (CLAVE PARA EVITAR DOBLE DAÑO)
     private boolean protegido = false;
@@ -191,6 +192,22 @@ public class Juego {
      */
     public void setVacaVisible(boolean vacaVisible) {
         this.vacaVisible = vacaVisible;
+    }
+
+    /**
+     * Indica si el corazón de vida extra está visible.
+     * @return {@code true} si el corazón aparece durante la invencibilidad
+     */
+    public boolean isCorazonVisible() {
+        return corazonVisible;
+    }
+
+    /**
+     * Define si el corazón de vida extra debe mostrarse.
+     * @param corazonVisible {@code true} para mostrar el corazón
+     */
+    public void setCorazonVisible(boolean corazonVisible) {
+        this.corazonVisible = corazonVisible;
     }
 
     /**
