@@ -11,10 +11,20 @@ import javax.sound.sampled.Clip;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 // CONTROLADOR: coordina el modelo (Juego, Auto, Obstaculo, Fondo) con la vista (PanelJuego, VentanaJuego).
 // Contiene el ciclo del juego, las colisiones, la invencibilidad, los sonidos y el fin de la partida.
+/**
+ * Coordina el estado del juego, el movimiento, las colisiones, los sonidos y los controles.
+ */
+
 public class ControladorJuego {
+
+    /** Crea el controlador que coordina una partida. */
+    public ControladorJuego() {
+    }
 
     // Modelo
     private Juego juego;
@@ -33,7 +43,11 @@ public class ControladorJuego {
     private Clip sonidoMusicafondo;
 
     // Temporizador que actualiza el movimiento y los gráficos del videojuego
-    private Timer timerJuego;
+    /** Indica si el ciclo del juego debe continuar. */
+    private volatile boolean juegoActivo;
+
+    /** Hilo que programa las actualizaciones y animaciones de la partida. */
+    private Thread hiloJuego;
 
     // Temporizador que cuenta el tiempo transcurrido (cada segundo)
     private Timer timerTiempo;
@@ -41,7 +55,15 @@ public class ControladorJuego {
     // Temporizador de la invencibilidad
     private Timer timerInvencible;
 
+    // Control opcional de joystick/gamepad físico
+    private ControladorJoystick controladorJoystick;
+    private boolean resultadoRegistrado;
+
     // Inicializa y arranca una nueva partida
+    /**
+     * Solicita el nombre y configura el modelo, la vista, los temporizadores y los controles.
+     */
+
     public void iniciar() {
 
         // Mantiene la música de la portada durante el ingreso del nombre,
@@ -110,14 +132,84 @@ public class ControladorJuego {
         });
 
         // Timer encargado de actualizar continuamente el movimiento y los gráficos del videojuego
-        timerJuego = new Timer(10, e -> {
-            actualizar();
-            panel.repaint();
+        ventana.setVisible(true);
+
+        controladorJoystick = new ControladorJoystick(this);
+        boolean joystickDetectado = controladorJoystick.iniciar();
+        if (!joystickDetectado) {
+            JOptionPane.showMessageDialog(
+                    ventana,
+                    "No se detectó un joystick o gamepad. Puedes jugar con la barra espaciadora.\n\n"
+                            + controladorJoystick.getMensajeDiagnostico(),
+                    "Control adicional no detectado",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
+
+        ventana.addWindowListener(new WindowAdapter() {
+            /**
+             * Ejecuta la operación windowClosing de la clase ControladorJuego.
+             * @param evento dato recibido por este método
+             */
+
+            @Override
+            public void windowClosing(WindowEvent evento) {
+                juego.setJuegoFinalizado(true);
+                registrarResultado();
+                detenerHiloJuego();
+                timerTiempo.stop();
+                if (timerInvencible != null) {
+                    timerInvencible.stop();
+                }
+                if (controladorJoystick != null) {
+                    controladorJoystick.detener();
+                }
+                ControladorSonido.detener(sonidoMusicafondo);
+            }
         });
 
-        ventana.setVisible(true);
         timerTiempo.start();
-        timerJuego.start();
+        iniciarHiloJuego();
+    }
+
+    /**
+     * Inicia el ciclo de animación de la partida en un hilo independiente.
+     * Las actualizaciones se ejecutan en el hilo de eventos de Swing.
+     */
+    private void iniciarHiloJuego() {
+        juegoActivo = true;
+        hiloJuego = new Thread(() -> {
+            while (juegoActivo) {
+                try {
+                    SwingUtilities.invokeAndWait(() -> {
+                        if (juegoActivo && !juego.isJuegoFinalizado()) {
+                            actualizar();
+                            panel.repaint();
+                        }
+                    });
+                    Thread.sleep(10);
+                } catch (InterruptedException interrupcion) {
+                    Thread.currentThread().interrupt();
+                    break;
+                } catch (java.lang.reflect.InvocationTargetException error) {
+                    juegoActivo = false;
+                    System.err.println("Error en el ciclo del juego: " + error.getCause());
+                }
+            }
+        }, "hilo-juego");
+
+        hiloJuego.setDaemon(true);
+        hiloJuego.start();
+    }
+
+    /**
+     * Detiene el ciclo de animación si el hilo está activo.
+     */
+    private void detenerHiloJuego() {
+        juegoActivo = false;
+        if (hiloJuego != null) {
+            hiloJuego.interrupt();
+        }
     }
 
     // Actualiza la posición de todos los elementos del juego
@@ -163,7 +255,7 @@ public class ControladorJuego {
 
             // Subir nivel
             int puntos = juego.getPuntos();
-            if (puntos == 10 || puntos == 20 || puntos == 30 || puntos == 40) {
+            if (puntos == 10|| puntos == 20 || puntos == 30|| puntos == 40) {
                 obstaculo.aumentarVelocidad();
                 juego.subirNivel();
                 obstaculo.aparecerVacaVerde();
@@ -194,6 +286,10 @@ public class ControladorJuego {
     }
 
     // Acción del jugador: salto del tractor (la llama Teclado al presionar espacio)
+    /**
+     * Activa el salto y reproduce el sonido correspondiente.
+     */
+
     public void saltar() {
         // Reproducir sonido salto
         if (sonidoSalto != null) {
@@ -261,10 +357,13 @@ public class ControladorJuego {
     private void finJuego() {
 
         juego.setJuegoFinalizado(true);
-        timerJuego.stop();
+        detenerHiloJuego();
         timerTiempo.stop();
         if (timerInvencible != null) {
             timerInvencible.stop();
+        }
+        if (controladorJoystick != null) {
+            controladorJoystick.detener();
         }
 
         ControladorSonido.detener(sonidoMusicafondo);
@@ -274,16 +373,23 @@ public class ControladorJuego {
         SwingUtilities.invokeLater(this::terminarPartida);
     }
 
+    /** Registra una sola vez el resultado, al perder o al cerrar la ventana. */
+    private void registrarResultado() {
+        if (resultadoRegistrado) {
+            return;
+        }
+        resultadoRegistrado = true;
+        if (juego.getNombreJugador() != null && !juego.getNombreJugador().isEmpty()) {
+            Juego.registrarJugador(juego.getNombreJugador(), juego.getPuntos(), juego.getTiempo());
+        }
+    }
     // Guarda la partida, muestra el ranking y permite volver a la portada o jugar de nuevo
     private void terminarPartida() {
 
         // Cierra y libera los recursos de la ventana del juego
         ventana.dispose();
 
-        // Guardar el ranking (con el tiempo real del jugador)
-        if (juego.getNombreJugador() != null && !juego.getNombreJugador().isEmpty()) {
-            Juego.registrarJugador(juego.getNombreJugador(), juego.getPuntos(), juego.getTiempo());
-        }
+        registrarResultado();
 
         Juego.ordenarRanking();
         String ranking = Juego.totalJugadores == 0
