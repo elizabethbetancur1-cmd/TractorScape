@@ -25,7 +25,7 @@ Git registra quién hizo cada aporte mediante los commits. Para que las contribu
 4. Abre `Tractor/src/Controlador/Principal.java`.
 5. Ejecuta el método `main` de `Principal`.
 
-Mantén la carpeta `Tractor/src/Multimedia` en su ubicación para que el juego encuentre las imágenes y los sonidos.
+Mantén la carpeta `Tractor/src/Resource` en su ubicación para que el juego encuentre las imágenes y los sonidos.
 
 ## Controles
 
@@ -60,7 +60,7 @@ TractorScape/
 │   ├── src/
 │   │   ├── Controlador/           Eventos, controles y coordinación MVC
 │   │   ├── Modelo/                Estado y reglas de la partida
-│   │   ├── Multimedia/            Imágenes y sonidos
+│   │   ├── Resource/            Imágenes y sonidos
 │   │   └── Vista/                 Ventanas y paneles del juego
 │   └── Tractor.iml
 ├── README.md
@@ -78,7 +78,7 @@ La documentación HTML está en `docs/javadoc/`. Abre [`docs/javadoc/index.html`
 - **Modelo:** mantiene el estado de la partida, los jugadores, las vidas, los puntos y los niveles.
 - **Vista:** presenta la portada, las reglas, el juego y los resultados.
 - **Controlador:** conecta los eventos del teclado y del mando con el modelo y la vista.
-- **Multimedia:** almacena los recursos gráficos y de audio usados por el juego.
+- **Resource:** almacena los recursos gráficos y de audio usados por el juego.
 
 ## Ranking
 
