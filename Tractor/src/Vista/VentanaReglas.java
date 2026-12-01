@@ -54,7 +54,7 @@ public class VentanaReglas extends JFrame {
                 "2. Presiona la barra espaciadora para hacer saltar el tractor y esquivar las vacas o en su defecto el joystick",
                 "3. Cada vaca normal que esquivas suma 1 punto.",
                 "4. Si una vaca normal toca el tractor, pierdes 1 vida. La partida termina al quedarte sin vidas.",
-                "5. Al llegar a 10, 20, 30 o 40 puntos, subes de nivel y comienza una invencibilidad de 10 segundos.",
+                "5. Al llegar a 10, 20, 30 o 40 puntos, subes de nivel y comienza una invencibilidad de 5 segundos.",
                 "6. Durante la invencibilidad aparece un corazón que avanza hacia el tractor. Tócalo para ganar 1 vida; si ya tienes 5, no recibes otra.",
                 "7. El corazón desaparece al tocarlo o si sale de la pantalla. No aparecen vacas durante la invencibilidad.",
                 "8. Cuando termina la invencibilidad, la vaca normal reaparece desde la derecha.",
