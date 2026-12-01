@@ -39,7 +39,7 @@ Si el juego no detecta el mando, muestra un aviso con información de diagnósti
 - La partida comienza con 3 vidas. El máximo es 5.
 - Cada vaca normal que el tractor esquiva suma 1 punto.
 - Chocar con una vaca normal resta 1 vida.
-- Al llegar a 10, 20, 30 o 40 puntos, se sube de nivel y comienza una invencibilidad de 10 segundos.
+- Al llegar a 10, 20, 30 o 40 puntos, se sube de nivel y comienza una invencibilidad de 5 segundos.
 - Durante la invencibilidad aparece un corazón. Al tocarlo, se obtiene 1 vida, siempre que no se haya alcanzado el máximo de 5. Después de tocarlo, desaparece.
 - Durante ese periodo no aparece la vaca normal. Cuando termina, la vaca normal reaparece desde el lado derecho.
 - Al quedarse sin vidas, se muestra el puntaje, el tiempo y el top de jugadores. Desde allí se puede volver a la portada o iniciar otra partida.
@@ -82,5 +82,5 @@ La documentación HTML está en `docs/javadoc/`. Abre [`docs/javadoc/index.html`
 
 ## Ranking
 
-El ranking muestra hasta los 3 mejores jugadores y se conserva mientras la aplicación permanece abierta. Al cerrar el programa, los datos de los jugadores quedan guardados en el archivo top jugadores.txt
+El ranking muestra los 3 mejores jugadores, ordenados según su puntaje. Los resultados se guardan en el archivo topo jugadores.txt, lo que permite conservar el historial de jugadores entre diferentes ejecuciones del programa. 
 
