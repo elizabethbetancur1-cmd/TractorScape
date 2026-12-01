@@ -82,5 +82,5 @@ La documentación HTML está en `docs/javadoc/`. Abre [`docs/javadoc/index.html`
 
 ## Ranking
 
-El ranking muestra los 3 mejores jugadores, ordenados según su puntaje. Los resultados se guardan en el archivo topo jugadores.txt, lo que permite conservar el historial de jugadores entre diferentes ejecuciones del programa. 
+El ranking muestra los 3 mejores jugadores, ordenados según su puntaje. Los resultados se guardan en el archivo top jugadores.txt, lo que permite conservar el historial de jugadores entre diferentes ejecuciones del programa. 
 
