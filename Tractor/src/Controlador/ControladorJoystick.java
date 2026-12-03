@@ -129,8 +129,8 @@ public class ControladorJoystick {
         for (int nivel = 0; carpetaProyecto != null && nivel < 6; nivel++) {
             Path[] ubicaciones = {
                     carpetaProyecto.resolve("lib").resolve("natives"),
-                    carpetaProyecto.resolve("ProyectoTecnicas").resolve("lib").resolve("natives"),
-                    carpetaProyecto.resolve("ProyectoTecnicas").resolve("ProyectoTecnicas")
+                    carpetaProyecto.resolve("Programacion orientada a objetos").resolve("lib").resolve("natives"),
+                    carpetaProyecto.resolve("Programacion orientada a objetos").resolve("Programacion orientada a objetos")
                             .resolve("lib").resolve("natives")
             };
 
